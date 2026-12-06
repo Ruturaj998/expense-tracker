@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#322036">
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header><div class="wrap masthead"><div class="brand"><span class="mark" aria-hidden="true">₹</span>Expense Tracker</div><span class="currency">INR · Indian rupee</span></div></header>
+  <main class="wrap">
+    <div class="page-heading"><h1>Monthly overview</h1><div class="month"><button type="button" id="previous-month" aria-label="Previous month">‹</button><input aria-label="Selected month" id="month" type="month" required><button type="button" id="next-month" aria-label="Next month">›</button></div></div>
+    <section class="summary" aria-label="Monthly totals">
+      <article class="balance"><h2>Net balance</h2><strong id="balance">₹0</strong><span>Income minus expenses</span></article>
+      <div class="cashflow"><article><h2><span class="flow-icon" aria-hidden="true">↙</span>Income</h2><strong id="income">₹0</strong></article>
+      <article><h2><span class="flow-icon out" aria-hidden="true">↗</span>Expenses</h2><strong id="expenses">₹0</strong></article></div>
+    </section>
+    <div class="columns">
+      <div class="activity">
+        <section class="card"><h2>Spending by category</h2><div class="chart-body"><div class="donut" id="donut" aria-hidden="true"><div><small>Spent</small><strong id="chart-total">₹0</strong></div></div><div id="breakdown"></div></div></section>
+        <section class="card"><div class="section-head"><h2>Transactions</h2><span id="count"></span></div><div id="transactions"></div></section>
+      </div>
+      <section class="card entry"><h2 id="form-title">Add transaction</h2>
+        <form id="entry-form">
+          <fieldset><legend>Transaction type</legend><div class="toggle">
+            <label><input type="radio" name="type" value="expense" checked>Expense</label>
+            <label><input type="radio" name="type" value="income">Income</label>
+          </div></fieldset>
+          <label>Amount (₹)<input id="amount" type="number" min="0.01" max="999999999.99" step="0.01" inputmode="decimal" placeholder="0.00" required></label>
+          <div class="pair"><label>Date<input id="date" type="date" required></label><label>Category<select id="category" required></select></label></div>
+          <label>Description <span class="optional">(optional)</span><input id="note" maxlength="100" placeholder="e.g. Weekly groceries"></label>
+          <button class="primary" id="save">Add expense</button><button id="cancel" type="button" hidden>Cancel edit</button>
+        </form>
+        <p class="local">Saved in this browser on this device.</p>
+      </section>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>
